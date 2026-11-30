@@ -13,6 +13,25 @@ const learningMaterials = [
   { title: '역전파 숫자 예제', file: 'backprop-numeric-examples.pdf', download: '역전파_숫자예제.pdf', bytes: 445093 },
 ] as const
 
+const foundationMaterials = [
+  {
+    id: 'ann-guide',
+    title: '인공신경망, 처음부터 차근차근',
+    description: '기계학습과 연결해서 이해하는 쉬운 안내서',
+    pages: 8,
+    file: 'ann_first_steps.pdf',
+    download: '인공신경망_처음부터_차근차근.pdf',
+  },
+  {
+    id: 'ann-practice',
+    title: '순전파·손실함수·역전파 계산 연습',
+    description: '그림으로 푸는 10문제와 단계별 해설',
+    pages: 20,
+    file: 'ann_forward_loss_backprop_10.pdf',
+    download: '순전파_손실함수_역전파_계산연습_10문제.pdf',
+  },
+] as const
+
 export function HomePage() {
   const { progress, summary } = useProgress()
   const course = useMnistCourse()
@@ -131,28 +150,34 @@ export function HomePage() {
                   <p className="mt-2 leading-7 text-slate-600">{group.description}</p>
                 </div>
                 {group.id === 'foundations' && (
-                  <aside
-                    aria-labelledby="ann-guide-title"
-                    className="mb-6 flex flex-col gap-4 rounded-2xl border border-indigo-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
-                  >
-                    <div className="min-w-0">
-                      <h3 id="ann-guide-title" className="text-lg font-bold text-slate-950">
-                        인공신경망, 처음부터 차근차근
-                      </h3>
-                      <p className="mt-1 text-sm leading-6 text-slate-600">
-                        기계학습과 연결해서 이해하는 쉬운 안내서 · PDF 8쪽
-                      </p>
-                    </div>
-                    <a
-                      href={`${import.meta.env.BASE_URL}materials/ann_first_steps.pdf`}
-                      download="인공신경망_처음부터_차근차근.pdf"
-                      aria-label="인공신경망, 처음부터 차근차근 PDF 다운로드"
-                      className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:w-auto"
-                    >
-                      <Download size={18} aria-hidden="true" />
-                      PDF 다운로드
-                    </a>
-                  </aside>
+                  <div className="mb-6 space-y-4">
+                    {foundationMaterials.map((material) => (
+                      <aside
+                        key={material.id}
+                        aria-labelledby={`${material.id}-title`}
+                        className="flex flex-col gap-4 rounded-2xl border border-indigo-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+                      >
+                        <div className="min-w-0">
+                          <h3 id={`${material.id}-title`} className="text-lg font-bold text-slate-950">
+                            {material.title}
+                          </h3>
+                          <p className="mt-1 text-sm leading-6 text-slate-600">
+                            {material.description}{' '}
+                            <span className="whitespace-nowrap">· PDF {material.pages}쪽</span>
+                          </p>
+                        </div>
+                        <a
+                          href={`${import.meta.env.BASE_URL}materials/${material.file}`}
+                          download={material.download}
+                          aria-label={`${material.title} PDF 다운로드`}
+                          className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:w-auto"
+                        >
+                          <Download size={18} aria-hidden="true" />
+                          PDF 다운로드
+                        </a>
+                      </aside>
+                    ))}
+                  </div>
                 )}
                 <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                   {groupLessons.map((lesson) => (
