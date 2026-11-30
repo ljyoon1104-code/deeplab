@@ -130,6 +130,30 @@ export function HomePage() {
                   </h2>
                   <p className="mt-2 leading-7 text-slate-600">{group.description}</p>
                 </div>
+                {group.id === 'foundations' && (
+                  <aside
+                    aria-labelledby="ann-guide-title"
+                    className="mb-6 flex flex-col gap-4 rounded-2xl border border-indigo-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+                  >
+                    <div className="min-w-0">
+                      <h3 id="ann-guide-title" className="text-lg font-bold text-slate-950">
+                        인공신경망, 처음부터 차근차근
+                      </h3>
+                      <p className="mt-1 text-sm leading-6 text-slate-600">
+                        기계학습과 연결해서 이해하는 쉬운 안내서 · PDF 8쪽
+                      </p>
+                    </div>
+                    <a
+                      href={`${import.meta.env.BASE_URL}materials/ann_first_steps.pdf`}
+                      download="인공신경망_처음부터_차근차근.pdf"
+                      aria-label="인공신경망, 처음부터 차근차근 PDF 다운로드"
+                      className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:w-auto"
+                    >
+                      <Download size={18} aria-hidden="true" />
+                      PDF 다운로드
+                    </a>
+                  </aside>
+                )}
                 <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                   {groupLessons.map((lesson) => (
                     <LessonCard
